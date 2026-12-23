@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-ink: #000000;
+  --color-brand: #3b5bff;
+  --color-brand-soft: #7aa7ff;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: #000;
+  color: #fff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Light page background: a trace of blue at the top that settles into pale lavender */
+.light-bg {
+  background:
+    radial-gradient(90% 40% at 12% 0%, rgba(138, 176, 255, 0.55) 0%, transparent 70%),
+    linear-gradient(180deg, #a9c3ff 0%, #c9d8fb 14%, #e3e8fa 36%, #ececf8 100%);
+}
+
+/* Vivid blue wash used halfway through the scroll transition */
+.mid-bg {
+  background: linear-gradient(180deg, #1a38e8 0%, #3a5cff 50%, #8db0ff 100%);
+}
+
+/* Hero background: measured from the reference screenshot – black in the top-left corner,
+   a big blue glow around the slab, pale sky-blue in the bottom-right. The image is a tiny
+   (152×105) smooth gradient that the browser stretches to fill the hero. */
+.hero-bg {
+  background: #000 url('./assets/hero-bg.png') center / 100% 100% no-repeat;
+}
+
+/* One reference pixel (the design is 912 px wide) in real CSS pixels.
+   The desktop hero + navbar size everything as  calc(var(--u) * N)  so the whole
+   composition scales smoothly with the window width and always matches the reference. */
+:root {
+  --u: min(calc(100vw / 912), 1.58px);
+}
+
+@keyframes float-slab {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); } /* SVG units = reference pixels */
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes dash-flow {
+  to { stroke-dashoffset: -64; } /* 4 × the 16-unit dash period → seamless loop */
+}
+
+.animate-float-slab { animation: float-slab 7s ease-in-out infinite; }
+.animate-pulse-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
+.animate-dash-flow { animation: dash-flow 6s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slab,
+  .animate-pulse-dot,
+  .animate-dash-flow { animation: none; }
+}
+
+/* ───────── Desktop hero text, sized in reference pixels (see --u above) ─────────
+   Every number was measured on the 912 px reference screenshot. Below 1024 px the
+   normal responsive Tailwind sizes in the components are used instead. */
+@media (min-width: 1024px) {
+  .hx-wrap { padding: calc(var(--u) * 93) calc(var(--u) * 45) calc(var(--u) * 7); }
+
+  .hx-badges { gap: calc(var(--u) * 5); }
+  .hx-badge {
+    height: calc(var(--u) * 18);
+    padding: 0 calc(var(--u) * 7);
+    gap: calc(var(--u) * 4);
+    font-size: calc(var(--u) * 7.4);
+    letter-spacing: -0.08em;
+    white-space: nowrap;
+    border-radius: calc(var(--u) * 2);
+  }
+  .hx-dot { width: calc(var(--u) * 5); height: calc(var(--u) * 5); flex: none; }
+  .hx-badge:nth-child(1) { width: calc(var(--u) * 103); }
+  .hx-badge:nth-child(2) { width: calc(var(--u) * 109); letter-spacing: 0.05em; }
+  .hx-badge:nth-child(2) .hx-dot { margin-left: calc(var(--u) * 3); }
+
+  .hx-h1 {
+    margin-top: calc(var(--u) * 22);
+    font-size: calc(var(--u) * 62);
+    line-height: calc(var(--u) * 63);
+    letter-spacing: -0.085em;
+    word-spacing: -0.08em;
+    padding-left: calc(var(--u) * 4);
+  }
+  .hx-sub {
+    margin-top: calc(var(--u) * 12);
+    max-width: none;
+    font-size: calc(var(--u) * 10);
+    line-height: calc(var(--u) * 14);
+  }
+  .hx-cta-wrap { margin-top: calc(var(--u) * 29); }
+  .hx-cta { height: calc(var(--u) * 36); }
+  .hx-cta-l {
+    padding: 0 calc(var(--u) * 15);
+    width: calc(var(--u) * 102);
+    white-space: nowrap;
+    font-size: calc(var(--u) * 9.4);
+    border-radius: calc(var(--u) * 5.5);
+  }
+  .hx-cta-r { width: calc(var(--u) * 35); border-radius: calc(var(--u) * 5.5); }
+  .hx-cta-r svg { width: calc(var(--u) * 8); height: calc(var(--u) * 8); }
+
+  .hx-trust { margin-top: 0; }
+  .hx-trust-label {
+    margin-bottom: calc(var(--u) * 15.5);
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    font-weight: 500;
+    font-size: calc(var(--u) * 6.6);
+    line-height: 1.5;
+    letter-spacing: 0.07em;
+  }
+  .hx-trust-list { gap: 0; }
+  .hx-trust-li { gap: calc(var(--u) * 1.5); height: calc(var(--u) * 20); line-height: 1; }
+  .hx-trust-li span { font-size: inherit; letter-spacing: inherit; }
+  /* 1 · triangle + bold name (45 → 156) */
+  .hx-trust-li:nth-child(1) { width: calc(var(--u) * 110); font-size: calc(var(--u) * 19); letter-spacing: -0.03em; }
+  .hx-trust-li:nth-child(1) svg { width: calc(var(--u) * 15); height: calc(var(--u) * 15); }
+  /* 2 · cube + wide capitals (156 → 271) */
+  .hx-trust-li:nth-child(2) { width: calc(var(--u) * 115); gap: calc(var(--u) * 2); font-size: calc(var(--u) * 12.5); letter-spacing: 0.1em; }
+  .hx-trust-li:nth-child(2) svg { width: calc(var(--u) * 17); height: calc(var(--u) * 18); }
+  /* official logo files (src/assets/logos): heights in reference px */
+  .hx-trust-li:nth-child(1) .hx-logo-img { height: calc(var(--u) * 14); }
+  .hx-trust-li:nth-child(2) .hx-logo-img { height: calc(var(--u) * 17); }
+  .hx-trust-li:nth-child(3) .hx-logo-img { height: calc(var(--u) * 18); }
+  /* 3 · large rounded lowercase word-mark (271 → 355) */
+  .hx-trust-li:nth-child(3) { font-size: calc(var(--u) * 20); letter-spacing: -0.03em; }
+}
